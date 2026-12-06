@@ -1,0 +1,312 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #101114;
+  background: #f7f7f8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #f7f7f8;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .58;
+}
+
+::selection {
+  color: white;
+  background: #ef3340;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding-top: 68px;
+}
+
+.demo-strip {
+  border: 1px solid rgba(255, 195, 86, .35);
+  border-radius: 999px;
+  background: rgba(32, 23, 8, .86);
+  padding: 6px 11px;
+  color: #ffd58a;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+
+.page-width {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.hero-grid {
+  background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.pass-illustration {
+  background:
+    radial-gradient(circle at 72% 21%, rgba(239, 51, 64, .48), transparent 25%),
+    radial-gradient(circle at 15% 90%, rgba(239, 51, 64, .18), transparent 31%),
+    linear-gradient(145deg, #25262c 0%, #0b0c0f 66%);
+}
+
+.pass-shadow {
+  box-shadow: 0 30px 60px rgba(2, 2, 4, .4), inset 0 1px rgba(255,255,255,.2);
+}
+
+.modal-backdrop {
+  background: rgba(8, 8, 10, .72);
+  backdrop-filter: blur(7px);
+}
+
+.modal-scroll {
+  max-height: min(88vh, 880px);
+  overflow: auto;
+}
+
+.field {
+  width: 100%;
+  border: 1px solid #dfe4da;
+  border-radius: 12px;
+  background: white;
+  padding: 12px 14px;
+  color: #17211b;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.field:focus {
+  border-color: #ef3340;
+  box-shadow: 0 0 0 3px rgba(239, 51, 64, .16);
+}
+
+.hero-image {
+  object-position: center right;
+}
+
+.deal-rail {
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+
+.deal-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.deal-rail > * {
+  scroll-snap-align: start;
+}
+
+.map-street {
+  background-color: #e8e8e9;
+  background-image:
+    linear-gradient(28deg, transparent 47%, rgba(255,255,255,.9) 48%, rgba(255,255,255,.9) 52%, transparent 53%),
+    linear-gradient(112deg, transparent 43%, rgba(255,255,255,.9) 44%, rgba(255,255,255,.9) 49%, transparent 50%),
+    linear-gradient(170deg, transparent 59%, rgba(255,255,255,.92) 60%, rgba(255,255,255,.92) 64%, transparent 65%),
+    linear-gradient(83deg, transparent 68%, rgba(255,255,255,.85) 69%, rgba(255,255,255,.85) 73%, transparent 74%);
+}
+
+.garage-map-pin {
+  width: 22px;
+  height: 22px;
+  border: 3px solid white;
+  border-radius: 999px 999px 999px 4px;
+  background: #ef3340;
+  box-shadow: 0 3px 10px rgba(0,0,0,.35);
+  transform: rotate(-45deg);
+  cursor: pointer;
+}
+
+.garage-map-pin-selected {
+  width: 28px;
+  height: 28px;
+  background: #b51624;
+  box-shadow: 0 0 0 5px rgba(239,51,64,.18), 0 4px 12px rgba(0,0,0,.35);
+}
+
+.field:disabled {
+  background: #f1f3ee;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.print-only {
+  display: none;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    color: #f4f4f5;
+    background: #0b0c0f;
+  }
+
+  body,
+  .app-shell {
+    color: #f4f4f5;
+    background: #0b0c0f;
+  }
+
+  .app-shell [class~="bg-white"] {
+    background-color: #17181d !important;
+  }
+
+  .app-shell [class~="bg-[#f7f7f8]"],
+  .app-shell [class~="bg-[#f4f4f5]"],
+  .app-shell [class~="bg-[#f4f4f6]"],
+  .app-shell [class~="bg-[#f3f3f5]"],
+  .app-shell [class~="bg-[#f6f6f7]"],
+  .app-shell [class~="bg-[#f1f3ee]"],
+  .app-shell [class~="bg-[#fafafb]"],
+  .app-shell [class~="bg-[#fbfcf9]"],
+  .app-shell [class~="bg-[#f2f5ee]"],
+  .app-shell [class~="bg-slate-50"],
+  .app-shell [class~="bg-slate-100"] {
+    background-color: #202126 !important;
+  }
+
+  .app-shell [class~="bg-[#fffafa]"],
+  .app-shell [class~="bg-[#fff6f6]"],
+  .app-shell [class~="bg-[#fff7f7]"],
+  .app-shell [class~="bg-[#fff0f1]"] {
+    background-color: #351d22 !important;
+  }
+
+  .app-shell [class~="bg-[#e8f7ec]"],
+  .app-shell [class~="bg-[#eaf2df]"],
+  .app-shell [class~="bg-[#f3f8ed]"],
+  .app-shell [class~="bg-[#f7fcf8]"] {
+    background-color: #1d3022 !important;
+  }
+
+  .app-shell [class~="bg-[#ececee]"] {
+    background-color: #25272d !important;
+  }
+
+  .app-shell [class*="border-[#e"],
+  .app-shell [class*="border-[#d"],
+  .app-shell [class~="border-slate-50"],
+  .app-shell [class~="border-slate-100"],
+  .app-shell [class~="border-slate-200"] {
+    border-color: #34363d !important;
+  }
+
+  .app-shell [class~="text-ink"],
+  .app-shell [class~="text-[#111216]"],
+  .app-shell [class~="text-[#101114]"],
+  .app-shell [class~="text-[#17181d]"],
+  .app-shell [class~="text-[#26272d]"],
+  .app-shell [class~="text-[#222328]"],
+  .app-shell [class~="text-[#3d3e43]"],
+  .app-shell [class~="text-[#414249]"],
+  .app-shell [class~="text-[#4c4d53]"],
+  .app-shell [class~="text-slate-900"],
+  .app-shell [class~="text-slate-800"],
+  .app-shell [class~="text-slate-700"],
+  .app-shell [class~="text-slate-600"] {
+    color: #e4e4e7 !important;
+  }
+
+  .app-shell [class~="text-slate-500"],
+  .app-shell [class~="text-slate-400"] {
+    color: #a1a1aa !important;
+  }
+
+  .field {
+    border-color: #3b3d45;
+    background: #17181d;
+    color: #f4f4f5;
+  }
+
+  .field:disabled {
+    background: #25272d;
+  }
+
+  .map-street {
+    background-color: #25272d;
+    background-image:
+      linear-gradient(28deg, transparent 47%, rgba(255,255,255,.13) 48%, rgba(255,255,255,.13) 52%, transparent 53%),
+      linear-gradient(112deg, transparent 43%, rgba(255,255,255,.13) 44%, rgba(255,255,255,.13) 49%, transparent 50%),
+      linear-gradient(170deg, transparent 59%, rgba(255,255,255,.13) 60%, rgba(255,255,255,.13) 64%, transparent 65%),
+      linear-gradient(83deg, transparent 68%, rgba(255,255,255,.13) 69%, rgba(255,255,255,.13) 73%, transparent 74%);
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .print-pass,
+  .print-pass * {
+    visibility: visible !important;
+  }
+
+  .print-pass {
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 28px;
+    color: #101114;
+    background: white;
+    box-shadow: none !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+}
+
+@media (max-width: 700px) {
+  .page-width {
+    width: min(100% - 32px, 1180px);
+  }
+}
